@@ -1,0 +1,15 @@
+{
+  "name":"有物 · Dear Things",
+  "short_name":"有物",
+  "description":"万物有迹，日常可藏。",
+  "start_url":"./",
+  "display":"standalone",
+  "background_color":"#000000",
+  "theme_color":"#000000",
+  "icons":[{
+    "src":"./icon.svg",
+    "sizes":"any",
+    "type":"image/svg+xml",
+    "purpose":"any maskable"
+  }]
+}
