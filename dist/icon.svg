@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#000000"/>
+  <rect x="22" y="22" width="468" height="468" rx="94" fill="none" stroke="#FF1493" stroke-width="12"/>
+  <path d="M54 95h404M54 417h404" stroke="#FF1493" stroke-width="4" stroke-dasharray="12 10"/>
+  <path d="M76 76l12 27 27 12-27 12-12 27-12-27-27-12 27-12zM436 358l10 23 23 10-23 10-10 23-10-23-23-10 23-10z" fill="#FF1493"/>
+  <text x="256" y="302" text-anchor="middle" font-size="178" font-weight="900" font-style="italic" font-family="serif" fill="#FF1493" stroke="#FFFFFF" stroke-width="7" paint-order="stroke">有物</text>
+  <text x="256" y="370" text-anchor="middle" font-size="31" font-weight="700" letter-spacing="7" font-family="serif" fill="#FFB6D9">DEAR THINGS</text>
+</svg>
