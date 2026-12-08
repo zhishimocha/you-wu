@@ -90,10 +90,6 @@
     const details = detailPhotoEntries(product);
     openModal(modalHead('管理商品图片') + `
       <section class="yw-saved-section">
-        <h3>商品封面</h3>
-        ${product.image ? `<div class="yw-saved-photo"><img src="${product.image}" alt="${esc(product.name)}封面"><div><strong>当前封面</strong><small>保存后会同步更新库存、图鉴与详情页</small></div><div class="yw-photo-actions"><button type="button" data-action="edit-saved-photo" data-kind="cover" data-product="${product.id}">AI 抠图与美化</button><button type="button" class="secondary" data-action="replace-saved-photo" data-kind="cover" data-product="${product.id}">更换封面</button></div></div>` : `<div class="yw-empty-photo">尚未设置封面</div><button type="button" class="secondary-button" data-action="replace-saved-photo" data-kind="cover" data-product="${product.id}">选择封面</button>`}
-      </section>
-      <section class="yw-saved-section">
         <h3>详情照片</h3>
         ${details.length ? details.map((item, order) => `<div class="yw-saved-photo"><img src="${item.src}" alt="${esc(product.name)}详情照片${order + 1}"><div><strong>详情照片 ${order + 1}</strong><small>可单独编辑、更换或删除</small></div><div class="yw-photo-actions"><button type="button" data-action="edit-saved-photo" data-kind="detail" data-index="${item.index}" data-product="${product.id}">AI 抠图与美化</button><button type="button" class="secondary" data-action="replace-saved-photo" data-kind="detail" data-index="${item.index}" data-product="${product.id}">更换</button><button type="button" class="danger" data-action="delete-saved-photo" data-index="${item.index}" data-product="${product.id}">删除</button></div></div>`).join('') : '<div class="yw-empty-photo">还没有详情照片</div>'}
         <button type="button" class="secondary-button" data-action="add-photos" data-product="${product.id}">＋ 补充详情照片</button>
@@ -118,7 +114,7 @@
       }
       save();
       render();
-      openPhotoManager(product.id);
+      if (button.dataset.return === 'detail') openDetail(product.id); else openPhotoManager(product.id);
       showToast(kind === 'cover' ? '封面已更新' : '详情照片已更新');
     };
     if (mode === 'edit') {
