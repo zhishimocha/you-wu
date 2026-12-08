@@ -259,8 +259,25 @@
     const rotateSubject = canvas => {
       let angle = Number($('ywRotation').value) || 0;
       if ($('ywStraighten').checked) {
-        const [x, y, width, height] = alphaBounds(canvas);
-        if (height > width * 1.15) angle += 0;
+        const width = Math.min(320, canvas.width), height = Math.max(1, Math.round(canvas.height * width / canvas.width));
+        const sample = document.createElement('canvas'); sample.width = width; sample.height = height;
+        const sampleCtx = sample.getContext('2d', { willReadFrequently: true }); sampleCtx.drawImage(canvas, 0, 0, width, height);
+        const data = sampleCtx.getImageData(0, 0, width, height).data;
+        let count = 0, sumX = 0, sumY = 0, sumXX = 0, sumYY = 0, sumXY = 0;
+        for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+          if (data[(y * width + x) * 4 + 3] < 128) continue;
+          count++; sumX += x; sumY += y; sumXX += x * x; sumYY += y * y; sumXY += x * y;
+        }
+        if (count) {
+          const varianceX = sumXX / count - Math.pow(sumX / count, 2), varianceY = sumYY / count - Math.pow(sumY / count, 2);
+          const covariance = sumXY / count - sumX * sumY / Math.pow(count, 2);
+          const confidence = Math.hypot(varianceX - varianceY, 2 * covariance) / Math.max(1, varianceX + varianceY);
+          if (confidence > .12) {
+            const principal = .5 * Math.atan2(2 * covariance, varianceX - varianceY) * 180 / Math.PI;
+            const correction = -principal + Math.round(principal / 90) * 90;
+            if (Math.abs(correction) <= 18) angle += correction;
+          }
+        }
       }
       if (Math.abs(angle) < .15) return canvas;
       const radians = angle * Math.PI / 180;
