@@ -4,7 +4,7 @@ const modal=document.querySelector('#modal');
 const modalContent=document.querySelector('#modalContent');
 const toast=document.querySelector('#toast');
 const importFile=document.querySelector('#importFile');
-let route='inventory',expanded=new Set(),lastAction=null,batchPickState={query:'',categoryId:'all',picked:new Set()};
+let route='catalog',expanded=new Set(),lastAction=null,batchPickState={query:'',categoryId:'all',picked:new Set()};
 const pageFilters={inventory:{categoryId:'all',subcategoryId:'all',status:'all',query:''},catalog:{categoryId:'all',subcategoryId:'all',rating:'all',query:''}};
 const insightFilters={categoryId:'all',subcategoryId:'all'};
 const uid=(prefix='id')=>`${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,7)}`;
