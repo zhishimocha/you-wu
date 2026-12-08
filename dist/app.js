@@ -131,7 +131,7 @@ function handleVariant(form){const p=db.products.find(x=>x.id===form.dataset.pro
 function handleEditVariant(form){const p=db.products.find(x=>x.id===form.dataset.product),v=p?.variants.find(x=>x.id===form.dataset.variant);if(!v)return;const oldPackaged=isPackaged(v),oldTotal=variantStock(v),next=variantFromForm(new FormData(form),v);Object.assign(v,next);const nextPackaged=isPackaged(v);if(!oldPackaged&&nextPackaged){let remain=oldTotal;v.unopened=0;v.opened=0;v.openedPacks=[];while(remain>0){const part=Math.min(remain,Number(v.packSize||1));v.openedPacks.push({id:uid('pack'),remaining:part});remain-=part}}if(oldPackaged&&!nextPackaged){v.unopened=0;v.opened=oldTotal;v.openedPacks=[]}if(v.tracking==='none'){v.unopened=0;v.opened=0;v.openedPacks=[]}save();closeModal();render();showToast('库存记录方式已保存')}
 function productImpact(p){return {stock:p.variants.reduce((n,v)=>n+variantStock(v),0),purchases:p.variants.reduce((n,v)=>n+(v.purchases||[]).length,0),events:p.variants.reduce((n,v)=>n+(v.events||[]).length,0),reviews:(p.reviews||[]).length}}
 function variantImpact(v){return {stock:variantStock(v),purchases:(v.purchases||[]).length,events:(v.events||[]).length}}
-function openProductMenu(pId){const p=db.products.find(x=>x.id===pId);if(!p)return;openModal(modalHead('管理商品档案')+`<div class="management-list"><button class="setting-row" data-action="edit-product" data-product="${pId}"><span>编辑基础信息</span><b>›</b></button><button class="setting-row danger" data-action="delete-product" data-product="${pId}"><span>删除商品档案</span><b>›</b></button></div><p class="form-note">编辑名称、品牌、分类或封面不会影响已有库存与历史记录。</p>`)}
+function openProductMenu(pId){const p=db.products.find(x=>x.id===pId);if(!p)return;openModal(modalHead('管理商品档案')+`<div class="management-list"><button class="setting-row" data-action="edit-product" data-product="${pId}"><span>编辑基础信息</span><b>›</b></button><button class="setting-row" data-action="manage-product-photos" data-product="${pId}"><span>管理商品图片</span><b>›</b></button><button class="setting-row danger" data-action="delete-product" data-product="${pId}"><span>删除商品档案</span><b>›</b></button></div><p class="form-note">编辑名称、品牌、分类或图片不会影响已有库存与历史记录。</p>`)}
 function openEditProduct(pId){const p=db.products.find(x=>x.id===pId);if(!p)return;openModal(modalHead('编辑商品档案')+`<form id="editProductForm" data-product="${pId}"><div class="form-grid"><div class="field full"><label>商品名称 *</label><input name="name" required value="${esc(p.name)}"></div><div class="field"><label>一级分类</label><select name="categoryId" data-category-select>${categories().map(c=>`<option value="${c.id}" ${c.id===p.categoryId?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div><div class="field"><label>二级分类（可选）</label><select name="subcategoryId" data-subcategory-select>${subOptions(p.categoryId,p.subcategoryId)}</select></div><div class="field"><label>已有品牌（可选）</label><select name="brandId"><option value="">不选择</option>${db.brands.map(b=>`<option value="${b.id}" ${b.id===p.brandId?'selected':''}>${esc(b.name)}</option>`).join('')}</select></div><div class="field"><label>新品牌</label><input name="newBrand" placeholder="填写后自动加入品牌库"></div><div class="field full"><label>更换封面（可选）</label><input type="file" name="image" accept="image/*"><small class="field-hint">留空即保留当前封面。</small></div></div><button class="submit-button">保存基础信息</button></form>`)}
 async function handleEditProduct(form){const p=db.products.find(x=>x.id===form.dataset.product);if(!p)return;const fd=new FormData(form),name=String(fd.get('name')||'').trim();if(!name)return;if(db.products.some(x=>x.id!==p.id&&x.name.trim().toLowerCase()===name.toLowerCase())){showToast('已有同名商品档案');return}let brandId=fd.get('brandId'),newBrand=String(fd.get('newBrand')||'').trim();if(newBrand){let brand=db.brands.find(b=>b.name.trim().toLowerCase()===newBrand.toLowerCase());if(!brand){brand={id:uid('brand'),name:newBrand};db.brands.push(brand)}brandId=brand.id}const file=fd.get('image');if(file&&file.size){const oldImage=p.image,image=await compressImage(file);p.image=image;p.images=[image,...(p.images||[]).filter(x=>x!==oldImage&&x!==image)]}p.name=name;p.categoryId=fd.get('categoryId');p.subcategoryId=fd.get('subcategoryId')||'';p.brandId=brandId;save();closeModal();render();showToast('商品基础信息已更新')}
 function openDeleteProduct(pId){const p=db.products.find(x=>x.id===pId);if(!p)return;const i=productImpact(p),affected=i.stock||i.purchases||i.events||i.reviews;openModal(modalHead('删除商品档案')+`<p class="confirm-copy">将删除「${esc(p.name)}」及其 ${p.variants.length} 个规格。${affected?`同时影响：库存 ${fmt(i.stock)}、购买记录 ${i.purchases} 条、消耗记录 ${i.events} 条、体验记录 ${i.reviews} 条。`:'此档案目前没有库存或历史记录。'}</p><label class="confirm-check"><input type="checkbox" data-delete-ack> 我已了解删除范围</label><button class="submit-button danger-fill" data-action="confirm-delete-product" data-product="${pId}" disabled>再次确认并删除</button><button class="secondary-button" data-action="close-modal">暂不删除</button>`)}
@@ -189,85 +189,3 @@ importFile.addEventListener('change',async()=>{const file=importFile.files[0];if
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();
-
-/* Photo editor: local inference, original form remains mounted. */
-let ywLib;
-document.addEventListener('change',e=>{
- const input=e.target;if(!input.matches('#addForm input[type=file][name=image],#editProductForm input[type=file][name=image],#photosForm input[type=file][name=photos]'))return;
- input.nextElementSibling?.matches('.yw-photo-list')&&input.nextElementSibling.remove();
- const list=document.createElement('div');list.className='yw-photo-list';input.after(list);
- const files=Array.from(input.files);const urls=[];
- for(let i=0;i<files.length;i++){const row=document.createElement('div'),img=document.createElement('img'),btn=document.createElement('button');row.className='yw-photo-row';img.src=URL.createObjectURL(files[i]);img.onload=()=>URL.revokeObjectURL(img.src);btn.type='button';btn.textContent='AI 抠图';btn.onclick=()=>ywEdit(files[i],async blob=>{if(!input.isConnected)return;files[i]=new File([blob],files[i].name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'});const dt=new DataTransfer();files.forEach(f=>dt.items.add(f));input.files=dt.files;img.src=URL.createObjectURL(blob);btn.textContent='再次编辑';});row.append(img,btn);list.append(row);}
-});
-async function ywEdit(file,apply){
- const dialog=document.createElement('dialog');dialog.className='yw-editor';dialog.innerHTML=`<div class="yw-head"><strong>图片编辑</strong><button type="button" id="ywClose">关闭</button></div><div class="yw-original"><img id="ywSource"><div id="ywBox" hidden></div></div><div class="yw-buttons"><button id="ywSelect" type="button">框选主体</button><button id="ywClear" type="button">清除框选</button></div><canvas id="ywResult" width="900" height="900" hidden></canvas><p id="ywStatus">准备抠图</p><button type="button" id="ywRun">开始 AI 抠图</button><label>四周留白 <input id="paddingRange" type="range" min="0" max="30" value="12"></label><label>换底色 <input id="ywBg" type="color" value="#ffffff"></label><details><summary>主体优化</summary><label><input type="checkbox" id="largestSubject">仅保留最大主体</label><label><input type="checkbox" id="autoLight">自动补光</label><label>补光强度 <input type="range" id="lightStrength" min="0" max="100" value="60"></label><label><input type="checkbox" id="autoStraighten">自动扶正</label><label>旋转微调 <input type="range" id="rotationAdjust" min="-30" max="30" step=".5" value="0"></label></details><details><summary>美化效果</summary><label><input type="checkbox" id="ywStroke">描边 <input type="color" id="ywStrokeColor" value="#ffffff"></label><label>描边宽度 <input type="range" id="ywStrokeWidth" min="1" max="15" value="3"></label><label><input type="checkbox" id="ywShadow">投影 <input type="color" id="shadowColor" value="#000000"></label><label>投影模糊 <input type="range" id="ywShadowSize" min="1" max="15" value="5"></label><label>投影强度 <input type="range" id="shadowOpacity" min="0" max="100" value="45"></label></details><div class="yw-buttons"><button type="button" id="ywOriginal">使用原图</button><button type="button" id="ywApply" disabled>应用图片</button></div>`;
- document.body.append(dialog);const $=id=>dialog.querySelector('#'+id),out=$('ywResult'),img=$('ywSource'),url=URL.createObjectURL(file);img.src=url;let subjectRect=null,bitmap=null,busy=false,select=false,start=null,closed=false;
- const state={editCanvas:null},boundsCache=new WeakMap(),dimensions=()=>[900,900],paintBackground=(ctx,kind,o,w,h)=>{ctx.fillStyle=o.color;ctx.fillRect(0,0,w,h)},els={applyBg:{checked:true},format:{value:'image/jpeg'},bgKindSelect:{value:'color'},bgColor:$('ywBg'),bgGradFrom:{value:''},bgGradTo:{value:''},strokeToggle:$('ywStroke'),strokeColor:$('ywStrokeColor'),strokeWidth:$('ywStrokeWidth'),shadowToggle:$('ywShadow'),shadowSize:$('ywShadowSize')};
- function enhanceSubject(src, allowCrop=false) {
- const auto=$('autoLight')?.checked, largest=$('largestSubject')?.checked;
- const crop=allowCrop?subjectRect:null;
- if(!auto&&!largest&&!crop)return src;
- const c=document.createElement('canvas');c.width=src.width;c.height=src.height;
- const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(src,0,0);
- if(crop){const x=Math.floor(crop.x*c.width),y=Math.floor(crop.y*c.height),r=Math.ceil((crop.x+crop.w)*c.width),b=Math.ceil((crop.y+crop.h)*c.height);ctx.clearRect(0,0,c.width,y);ctx.clearRect(0,b,c.width,c.height-b);ctx.clearRect(0,y,x,b-y);ctx.clearRect(r,y,c.width-r,b-y);}
- if(largest){
-  const w=Math.min(c.width,768),h=Math.max(1,Math.round(c.height*w/c.width)),m=document.createElement('canvas');m.width=w;m.height=h;
-  const mc=m.getContext('2d');mc.drawImage(c,0,0,w,h);const im=mc.getImageData(0,0,w,h),d=im.data,n=w*h,seen=new Uint8Array(n),q=new Int32Array(n);let best=[];
-  for(let i=0;i<n;i++){if(seen[i]||d[i*4+3]<32)continue;let head=0,tail=1;q[0]=i;seen[i]=1;while(head<tail){const p=q[head++],x=p%w;for(const j of [x?p-1:-1,x<w-1?p+1:-1,p-w,p+w]){if(j>=0&&j<n&&!seen[j]&&d[j*4+3]>=32){seen[j]=1;q[tail++]=j;}}}if(tail>best.length)best=q.slice(0,tail);}
-  if(best.length){const keep=new Uint8Array(n);for(const p of best){const x=p%w,y=Math.floor(p/w);for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)if(x+dx>=0&&x+dx<w&&y+dy>=0&&y+dy<h)keep[(y+dy)*w+x+dx]=1;}for(let i=0;i<n;i++){d[i*4]=d[i*4+1]=d[i*4+2]=255;d[i*4+3]=keep[i]?255:0;}mc.putImageData(im,0,0);ctx.globalCompositeOperation='destination-in';ctx.drawImage(m,0,0,c.width,c.height);ctx.globalCompositeOperation='source-over';}
- }
- if(auto){const im=ctx.getImageData(0,0,c.width,c.height),d=im.data,s=Number($('lightStrength').value)/100;for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const l=(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])/255;const delta=255*s*(.32*Math.pow(1-l,2)*Math.sqrt(l)-.12*Math.pow(l,5));for(let k=0;k<3;k++)d[i+k]=Math.max(0,Math.min(255,d[i+k]+delta));}ctx.putImageData(im,0,0);}
- return c;
-}
-
- function straightenSubject(src){
- const manual=Number($('rotationAdjust').value)||0,auto=$('autoStraighten').checked;
- if(!auto&&!manual)return src;
- let angle=0;
- if(auto){
- const w=Math.min(320,src.width),h=Math.max(1,Math.round(src.height*w/src.width)),c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');ctx.drawImage(src,0,0,w,h);const d=ctx.getImageData(0,0,w,h).data;
- let n=0,sx=0,sy=0,xx=0,yy=0,xy=0;
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(d[(y*w+x)*4+3]<128)continue;n++;sx+=x;sy+=y;xx+=x*x;yy+=y*y;xy+=x*y;}
- if(n){const vx=xx/n-(sx/n)**2,vy=yy/n-(sy/n)**2,cov=xy/n-sx*sy/n;const ratio=Math.hypot(vx-vy,2*cov)/Math.max(1,vx+vy);if(ratio>.12){let a=.5*Math.atan2(2*cov,vx-vy)*180/Math.PI;let correction=-a+Math.round(a/90)*90;if(Math.abs(correction)<=18)angle=correction;}}
- }
- angle+=manual;if(Math.abs(angle)<.15)return src;
- const r=angle*Math.PI/180,c=document.createElement('canvas');c.width=Math.ceil(Math.abs(src.width*Math.cos(r))+Math.abs(src.height*Math.sin(r)));c.height=Math.ceil(Math.abs(src.width*Math.sin(r))+Math.abs(src.height*Math.cos(r)));const ctx=c.getContext('2d');ctx.translate(c.width/2,c.height/2);ctx.rotate(r);ctx.drawImage(src,-src.width/2,-src.height/2);return c;
-}
- function bounds(src) {
- const cached=boundsCache.get(src); if(cached)return cached;
- const c=document.createElement('canvas');c.width=src.width;c.height=src.height;
- const ctx=c.getContext('2d');ctx.drawImage(src,0,0);
- const d=ctx.getImageData(0,0,c.width,c.height).data;
- let l=c.width,t=c.height,r=-1,b=-1;
- for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>16){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}
- const result=r<0?[0,0,c.width,c.height]:[l,t,r-l+1,b-t+1];boundsCache.set(src,result);return result;
-}
- function composeCanvas(src,c,fg=true) {
- if(fg){src=enhanceSubject(src,src===state.editCanvas);src=straightenSubject(src);}
- const [w,h]=dimensions(src);c.width=w;c.height=h;
- const ctx=c.getContext('2d');
- if(fg&&(els.applyBg.checked||els.format.value==='image/jpeg'))paintBackground(ctx,els.bgKindSelect.value,{color:els.bgColor.value,gradientFrom:els.bgGradFrom.value,gradientTo:els.bgGradTo.value,imageBitmap:state.bgImageBitmap},w,h);
- const [x,y,bw,bh]=fg?bounds(src):[0,0,src.width,src.height];
- const p=fg?Number($('paddingRange').value)/100:0;
- const outline=fg&&els.strokeToggle.checked?Number(els.strokeWidth.value)/100:0;
- const shadow=fg&&els.shadowToggle.checked?Number(els.shadowSize.value)/100:0;
- const extra=Math.max(outline,shadow*2);
- const scale=Math.min(w*(1-2*p)/(bw+2*extra*Math.min(bw,bh)),h*(1-2*p)/(bh+2*extra*Math.min(bw,bh)));
- const dw=bw*scale,dh=bh*scale,dx=(w-dw)/2,dy=(h-dh)/2;
- const layer=document.createElement('canvas');layer.width=Math.max(1,Math.round(dw));layer.height=Math.max(1,Math.round(dh));
- layer.getContext('2d').drawImage(src,x,y,bw,bh,0,0,layer.width,layer.height);
- if(outline){const sil=document.createElement('canvas');sil.width=layer.width;sil.height=layer.height;const sc=sil.getContext('2d');sc.drawImage(layer,0,0);sc.globalCompositeOperation='source-in';sc.fillStyle=els.strokeColor.value;sc.fillRect(0,0,sil.width,sil.height);const radius=outline*Math.min(dw,dh);for(let i=0;i<48;i++){const a=i*Math.PI/24;ctx.drawImage(sil,dx+Math.cos(a)*radius,dy+Math.sin(a)*radius,dw,dh);}}
- if(shadow){ctx.shadowColor=$('shadowColor').value+Math.round(Number($('shadowOpacity').value)*2.55).toString(16).padStart(2,'0');ctx.shadowBlur=shadow*Math.min(dw,dh);ctx.shadowOffsetY=ctx.shadowBlur*.4;}
- ctx.drawImage(layer,dx,dy,dw,dh);
-}
- function refresh(){if(!bitmap||closed)return;state.editCanvas=bitmap;composeCanvas(bitmap,out,true);out.hidden=false;$('ywApply').disabled=false;}
- function close(){dialog.close();}
- dialog.addEventListener('close',()=>{closed=true;bitmap?.close();URL.revokeObjectURL(url);dialog.remove();});
- $('ywClose').onclick=close;$('ywOriginal').onclick=close;
- $('ywApply').onclick=()=>{out.toBlob(async blob=>{if(blob&&!closed){await apply(blob);close();}},'image/jpeg',.92)};
- $('ywRun').onclick=async()=>{if(busy)return;busy=true;$('ywRun').disabled=true;$('ywApply').disabled=true;try{ $('ywStatus').textContent='正在加载模型…';const lib=await(ywLib??=import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm'));if(closed)return;const blob=await lib.removeBackground(file,{model:'isnet_quint8',output:{type:'foreground',format:'image/png'},progress:(k,c,t)=>{if(!closed)$('ywStatus').textContent='处理中 '+(t?Math.round(c/t*100)+'%':'');}});if(closed)return;bitmap?.close();bitmap=await createImageBitmap(blob);if(closed){bitmap.close();return;}refresh();$('ywStatus').textContent='抠图完成，可继续调整';}catch(e){ywLib=null;if(!closed)$('ywStatus').textContent='抠图失败，可重试或使用原图';}finally{busy=false;if(!closed)$('ywRun').disabled=false;}};
- dialog.addEventListener('change',refresh);$('ywSelect').onclick=()=>{select=!select;img.style.touchAction=select?'none':'auto';$('ywSelect').textContent=select?'完成框选':'框选主体';};$('ywClear').onclick=()=>{subjectRect=null;$('ywBox').hidden=true;refresh();};
- const point=e=>{const r=img.getBoundingClientRect();return {x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}};
- img.onpointerdown=e=>{if(!select)return;e.preventDefault();start=point(e);img.setPointerCapture(e.pointerId);};img.onpointermove=e=>{if(!start)return;const p=point(e);subjectRect={x:Math.min(p.x,start.x),y:Math.min(p.y,start.y),w:Math.abs(p.x-start.x),h:Math.abs(p.y-start.y)};const box=$('ywBox');box.hidden=false;Object.assign(box.style,{left:subjectRect.x*100+'%',top:subjectRect.y*100+'%',width:subjectRect.w*100+'%',height:subjectRect.h*100+'%'});};img.onpointerup=()=>{start=null;if(subjectRect&&(subjectRect.w<.01||subjectRect.h<.01)){$('ywClear').click();}refresh();};img.onpointercancel=()=>{start=null;};
- dialog.showModal();
-}
