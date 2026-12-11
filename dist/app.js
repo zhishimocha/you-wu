@@ -239,3 +239,7 @@ modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();
 
+
+// Keep modal sizing in sync with Android's on-screen keyboard.
+function syncModalViewport(){const vv=window.visualViewport;const height=vv?vv.height:window.innerHeight;document.documentElement.style.setProperty('--modal-viewport-height',height+'px');if(!modal.open)return;requestAnimationFrame(()=>{const inner=modalContent.querySelector('.modal-inner:not(.batch-modal)');if(!inner)return;const max=Math.max(0,inner.scrollHeight-inner.clientHeight);if(inner.scrollTop>max)inner.scrollTop=max;modal.scrollTop=0;modalContent.scrollTop=0})}
+window.visualViewport?.addEventListener('resize',syncModalViewport);window.addEventListener('resize',syncModalViewport);document.addEventListener('focusout',e=>{if(modal.contains(e.target)){requestAnimationFrame(syncModalViewport);setTimeout(syncModalViewport,350)}});syncModalViewport();

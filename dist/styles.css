@@ -304,3 +304,9 @@ main{padding:2px 16px 26px}
 
 /* V30 optional category name suffix */
 .name-suffix-row{display:flex;align-items:center;gap:6px;min-width:0}.name-suffix-row input{flex:1;min-width:0;width:0}.name-suffix-chip{flex:0 1 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:transparent;border:1px solid currentColor;border-radius:8px;padding:8px;color:var(--muted);font-size:12px;cursor:pointer}.name-suffix-chip.hidden{display:none}.subcategory-pref-button{font-size:14px}
+
+/* V31: a single modal scroll container, sized to the visible viewport */
+.modal{box-sizing:border-box;overflow:hidden;max-height:calc(var(--modal-viewport-height,100dvh) - 32px);max-height:min(88dvh,calc(var(--modal-viewport-height,100dvh) - 32px))}
+.modal-inner{box-sizing:border-box;max-height:min(86dvh,calc(var(--modal-viewport-height,100dvh) - 36px));overflow-y:auto;overscroll-behavior:contain;scroll-padding-bottom:16px}
+.modal-inner:not(.batch-modal){height:auto;min-height:0}
+.batch-modal{height:min(86dvh,720px,calc(var(--modal-viewport-height,100dvh) - 36px));max-height:min(86dvh,calc(var(--modal-viewport-height,100dvh) - 36px));overflow:hidden}
