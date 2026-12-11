@@ -298,3 +298,6 @@ main{padding:2px 16px 26px}
 /* Compact cover photo shortcuts */
 .detail-photo-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:-4px 0 16px}.detail-photo-actions button{min-width:0;min-height:36px;padding:6px 2px;border:1px solid var(--pink);border-radius:12px;background:transparent;color:var(--pink);font:inherit;font-size:clamp(.68rem,3vw,.85rem);white-space:nowrap}.detail-photo-actions button:disabled{opacity:.4;cursor:not-allowed}
 
+
+/* V27 inventory shortcuts */
+.quick-bar{display:flex;align-items:center;gap:8px;margin:10px 0 8px;min-width:0;padding:0 2px}.quick-scroll{display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}.quick-scroll::-webkit-scrollbar{display:none}.quick-scroll .subchip{flex:0 0 auto;white-space:nowrap}.quick-symbol,.quick-settings,.quick-pin{color:var(--muted)}.quick-symbol{font-size:20px;line-height:1}.quick-settings{flex:0 0 auto;background:transparent;border:0;font-size:19px;padding:4px 6px;cursor:pointer}.quick-empty{color:var(--muted);font-size:12px;white-space:nowrap}.quick-pin{font-size:10px;color:inherit}
