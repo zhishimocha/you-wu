@@ -301,3 +301,6 @@ main{padding:2px 16px 26px}
 
 /* V27 inventory shortcuts */
 .quick-bar{display:flex;align-items:center;gap:8px;margin:10px 0 8px;min-width:0;padding:0 2px}.quick-scroll{display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}.quick-scroll::-webkit-scrollbar{display:none}.quick-scroll .subchip{flex:0 0 auto;white-space:nowrap}.quick-symbol,.quick-settings,.quick-pin{color:var(--muted)}.quick-symbol{font-size:20px;line-height:1}.quick-settings{flex:0 0 auto;background:transparent;border:0;font-size:19px;padding:4px 6px;cursor:pointer}.quick-empty{color:var(--muted);font-size:12px;white-space:nowrap}.quick-pin{font-size:10px;color:inherit}
+
+/* V30 optional category name suffix */
+.name-suffix-row{display:flex;align-items:center;gap:6px;min-width:0}.name-suffix-row input{flex:1;min-width:0;width:0}.name-suffix-chip{flex:0 1 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:transparent;border:1px solid currentColor;border-radius:8px;padding:8px;color:var(--muted);font-size:12px;cursor:pointer}.name-suffix-chip.hidden{display:none}.subcategory-pref-button{font-size:14px}
