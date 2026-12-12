@@ -316,3 +316,6 @@ main{padding:2px 16px 26px}
 
 /* V33 candidate brand */
 .brand-inline .brand-candidate{background:var(--pink,#ff0086);color:#000;border-radius:6px;padding:4px 9px;margin-left:auto}.brand-inline .brand-candidate.hidden{display:none}.brand-inline [data-brand-summary]{flex:1;min-width:0;overflow-wrap:anywhere}
+
+/* V35 compact parsed specification */
+.spec-auto-summary{border:1px solid var(--pink,#ff0086);border-radius:12px;padding:10px 12px;gap:6px;background:rgba(255,0,128,.035)}.spec-auto-summary.hidden{display:none}.spec-auto-values{font-size:13px;line-height:1.5;color:inherit}.spec-auto-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}.spec-auto-footer small{color:var(--muted);font-size:11px}.spec-auto-footer button{background:transparent;border:0;color:var(--pink);font-size:12px;padding:3px 6px}
