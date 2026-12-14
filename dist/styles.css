@@ -296,7 +296,7 @@ main{padding:2px 16px 26px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 /* Compact cover photo shortcuts */
-.detail-photo-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:-4px 0 16px}.detail-photo-actions button{min-width:0;min-height:36px;padding:6px 2px;border:1px solid var(--pink);border-radius:12px;background:transparent;color:var(--pink);font:inherit;font-size:clamp(.68rem,3vw,.85rem);white-space:nowrap}.detail-photo-actions button:disabled{opacity:.4;cursor:not-allowed}
+.detail-photo-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:-4px 0 16px}.detail-photo-actions button{min-width:0;min-height:36px;padding:6px 2px;border:1px solid var(--pink);border-radius:12px;background:transparent;color:var(--pink);font:inherit;font-size:clamp(.68rem,3vw,.85rem);white-space:nowrap}.detail-photo-actions button:disabled{opacity:.4;cursor:not-allowed}
 
 
 /* V27 inventory shortcuts */
