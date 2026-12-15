@@ -334,3 +334,5 @@ main{padding:2px 16px 26px}
 .catalog-cards.layout-three .catalog-spec{font-size:.62rem}
 .catalog-cards.layout-three .catalog-footer{margin:8px 3px 5px;gap:3px}
 .catalog-cards.layout-three .catalog-stock,.catalog-cards.layout-three .catalog-using{font-size:.59rem}
+
+.detail-photo-actions.variant-detail-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
