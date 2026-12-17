@@ -353,3 +353,5 @@ main{padding:2px 16px 26px}
 .shop-undated-active{background:var(--pink)!important;color:#000!important}
 
 .shop-inline-edit{display:flex;align-items:center;gap:6px;width:100%;min-width:0}.shop-inline-edit input{flex:1;min-width:0;width:0;font:inherit;color:inherit;background:transparent;border:1px solid var(--pink,#e75096);border-radius:7px;padding:6px 8px}.shop-inline-save{color:var(--pink,#e75096)!important}.shop-edit svg{display:block;margin:auto}.shop-name{min-width:0;overflow-wrap:anywhere}
+
+.misc-tools.misc-quick{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,.65fr);gap:8px}.misc-quick .field{min-width:0}.misc-quick input{width:100%;min-width:0;box-sizing:border-box}.misc-quick label{white-space:nowrap;font-size:12px}
