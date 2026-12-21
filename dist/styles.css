@@ -153,7 +153,7 @@ main{padding:2px 16px 26px}
 .timeline-item:before{content:"♥";position:absolute;left:-27px;top:0;color:var(--pink);font-size:.7rem;background:#050003;padding:2px}
 .timeline-item strong{font-size:.84rem}
 .timeline-item p{margin:4px 0;color:var(--muted);font-size:.76rem;line-height:1.5}
-.toast{position:fixed;left:50%;top:30%;bottom:auto;transform:translate(-50%,20px);z-index:60;background:var(--pale);color:#000;border:2px solid var(--pink);border-radius:999px;padding:10px 16px;font-size:.82rem;font-weight:800;opacity:0;pointer-events:none;transition:.2s}
+.toast{position:fixed;left:50%;top:23%;bottom:auto;transform:translate(-50%,20px);z-index:60;background:var(--pale);color:#000;border:2px solid var(--pink);border-radius:999px;padding:10px 16px;font-size:.82rem;font-weight:800;opacity:0;pointer-events:none;transition:.2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .undo{margin-left:8px;border:0;background:#000;color:var(--pink);border-radius:99px;padding:4px 8px;font-weight:800}
 .danger{color:#ff6fb9!important}
