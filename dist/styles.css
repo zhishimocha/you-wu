@@ -76,7 +76,7 @@ main{padding:2px 16px 26px}
 .catalog-card:before{content:"";position:absolute;inset:4px;border:1px dashed #74204e;border-radius:14px;pointer-events:none}
 .catalog-image{aspect-ratio:1;background:#fff;border-radius:14px;display:grid;place-items:center;overflow:hidden;position:relative}
 .catalog-image img{width:100%;height:100%;object-fit:contain}
-.catalog-info{padding:9px 5px 5px}
+.catalog-info{padding:9px 5px 5px;text-align:center}
 .catalog-info h3{font-size:.92rem;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stars{color:var(--pink);letter-spacing:1px;font-size:.78rem}
 .catalog-info p{font-size:.7rem;color:var(--muted);margin:5px 0 0}
