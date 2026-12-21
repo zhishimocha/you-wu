@@ -360,3 +360,6 @@ main{padding:2px 16px 26px}
 .inventory-cards .product-card:not(.expanded) .product-copy{text-align:center}
 .inventory-cards .product-card:not(.expanded) .stock-line{display:flex;justify-content:space-between;align-items:center;text-align:left}
 @media(max-width:380px){.catalog-cards.layout-two .catalog-info h3{font-size:.8rem}}
+
+.inventory-cards .product-card:not(.expanded) .stock-line{width:100%;box-sizing:border-box;justify-content:space-between;flex-wrap:nowrap}
+.inventory-cards .product-card:not(.expanded) .stock-line .badge:not(.hot){margin-left:auto}
