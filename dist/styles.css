@@ -363,3 +363,10 @@ main{padding:2px 16px 26px}
 
 .inventory-cards .product-card:not(.expanded) .stock-line{width:100%;box-sizing:border-box;justify-content:center;flex-wrap:wrap}
 .inventory-cards .product-card:not(.expanded) .stock-line .badge:not(.hot){margin-left:0}
+
+/* Three-star product rating, using the existing theme accent. */
+.rating-control{display:flex;justify-content:center;align-items:center;gap:1px;letter-spacing:0}
+.rating-control .rating-star{border:0;background:transparent;color:var(--pink);padding:0;width:25px;height:27px;font:inherit;font-size:1.08rem;line-height:1;cursor:pointer;touch-action:manipulation;border-radius:5px}
+.rating-control .rating-star:focus-visible{outline:1px solid var(--pink);outline-offset:1px}
+.catalog-cards.layout-three .rating-control .rating-star{width:22px;height:26px;font-size:.95rem}
+.modal .rating-control .rating-star{width:34px;height:36px;font-size:1.35rem}
