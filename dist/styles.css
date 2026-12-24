@@ -389,3 +389,8 @@ main{padding:2px 16px 26px}
 .review-history-list{display:grid;gap:8px}
 .review-rating-picker{display:flex;align-items:center;gap:10px;margin-top:2px}
 .review-rating-picker .rating-control{display:flex}
+
+.catalog-filter-row{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+.catalog-filter-row .search-box{padding-left:10px;padding-right:6px}
+.catalog-filter-row .select-box{max-width:115px;font-size:.78rem;padding-left:8px;padding-right:21px;background-position:calc(100% - 11px) 49%,calc(100% - 6px) 49%}
+@media(max-width:360px){.catalog-filter-row .select-box{max-width:96px;font-size:.72rem;padding-left:6px}.catalog-filter-row .search-box{font-size:.78rem}}
