@@ -370,3 +370,22 @@ main{padding:2px 16px 26px}
 .rating-control .rating-star:focus-visible{outline:1px solid var(--pink);outline-offset:1px}
 .catalog-cards.layout-three .rating-control .rating-star{width:22px;height:26px;font-size:.95rem}
 .modal .rating-control .rating-star{width:34px;height:36px;font-size:1.35rem}
+
+/* 使用评价 */
+.review-section{margin:20px 0 18px}
+.review-heading,.review-top{display:flex;align-items:center;gap:8px}
+.review-heading{justify-content:space-between;margin-bottom:8px}
+.modal .review-heading h3{margin:0}
+.review-icon{flex:none;width:36px;height:36px;border:1px solid #8c1458;border-radius:10px;background:var(--ink);color:var(--pink);font-size:1.22rem;line-height:1;cursor:pointer}
+.review-icon:focus-visible{outline:2px solid var(--pink)}
+.review-card{padding:12px 13px;border:1px solid #8c1458;border-radius:14px;background:var(--panel);overflow-wrap:anywhere}
+.review-top .review-icon{margin-left:auto}
+.review-stars{white-space:nowrap;font-size:1rem}
+.review-grade,.review-date,.review-empty{font-size:.76rem;color:var(--muted)}
+.review-text{margin:8px 0;line-height:1.65;white-space:pre-wrap;color:var(--white);font-size:.88rem}
+.review-date{display:block;margin-top:6px}
+.review-history{margin-top:10px}
+.review-history summary{cursor:pointer;color:var(--muted);padding:9px 0;font-size:.8rem}
+.review-history-list{display:grid;gap:8px}
+.review-rating-picker{display:flex;align-items:center;gap:10px;margin-top:2px}
+.review-rating-picker .rating-control{display:flex}
