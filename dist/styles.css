@@ -475,3 +475,12 @@ main{padding:2px 16px 26px}
 .shop-pinned .shop-name{color:var(--pink);font-weight:600}
 .shop-edit.shop-pin{display:grid;place-items:center;min-width:25px;min-height:32px;color:var(--muted)}
 .shop-edit.shop-pin.active{color:var(--pink)}
+
+/* V80: direct search for monitoring scope */
+.watch-result{padding:10px 5px;gap:10px;border-bottom:1px solid #3d1831;color:var(--white);min-height:46px}
+.watch-result:last-child{border-bottom:0}
+.watch-result-copy{display:grid;gap:3px;flex:1;min-width:0}
+.watch-result-copy strong{font-size:.85rem;font-weight:600;overflow-wrap:anywhere}
+.watch-result-copy small{font-size:.7rem;color:var(--muted);overflow-wrap:anywhere}
+.watch-result-type{flex:none;color:var(--muted);font-size:.67rem;white-space:nowrap}
+.watch-no-results{padding:8px}
