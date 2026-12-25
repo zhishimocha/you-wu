@@ -469,3 +469,9 @@ main{padding:2px 16px 26px}
 .watch-card-bottom{justify-content:flex-end;min-height:0;margin-top:10px}
 .watch-card-bottom>span{margin-right:auto}
 .watch-card-bottom .mini-button{border-color:var(--watch-color);color:var(--watch-color);padding:6px 10px}
+
+/* Priority marks only apply to undated shopping items. */
+.shop-row.shop-pinned{background:color-mix(in srgb,var(--pink) 8%,transparent);border-radius:8px;padding-left:7px;padding-right:3px;border-bottom-color:color-mix(in srgb,var(--pink) 40%,transparent)}
+.shop-pinned .shop-name{color:var(--pink);font-weight:600}
+.shop-edit.shop-pin{display:grid;place-items:center;min-width:25px;min-height:32px;color:var(--muted)}
+.shop-edit.shop-pin.active{color:var(--pink)}
