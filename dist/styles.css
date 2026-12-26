@@ -65,16 +65,24 @@ main{padding:2px 16px 26px}
 .empty-state{text-align:center;border:1px dashed #7a0e4b;border-radius:22px;padding:42px 20px;color:var(--muted)}
 .empty-state .big{font-size:2.6rem;color:var(--pink)}
 .fab{position:fixed;z-index:30;right:max(20px,calc((100vw - 940px)/2));bottom:calc(88px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:2px solid #000;background:var(--pink);color:#000;font-size:2rem;line-height:1;box-shadow:0 0 0 3px var(--pink),0 13px 28px rgba(255,20,147,.45)}
-.bottom-nav{--nav-index:0;position:fixed;z-index:25;bottom:calc(8px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),956px);height:66px;padding:4px 0 3px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:linear-gradient(180deg,#170b12,#080305);border:1px solid #68344f;border-radius:20px;box-shadow:0 8px 22px #000b,0 -3px 22px #0007;overflow:hidden;isolation:isolate}
-.bottom-nav:before,.bottom-nav:after{content:"";position:absolute;left:0;top:0;width:25%;transform:translateX(calc(var(--nav-index)*100%));transition:transform 300ms cubic-bezier(.22,.75,.25,1);pointer-events:none;z-index:0}
-.bottom-nav:before{bottom:0;background:linear-gradient(180deg,rgba(255,147,205,.52) 0%,rgba(255,20,147,.25) 42%,rgba(255,20,147,.035) 93%);clip-path:polygon(33% 0,67% 0,98% 100%,2% 100%);mask-image:radial-gradient(ellipse 64% 105% at 50% 0%,#000 25%,rgba(0,0,0,.8) 62%,transparent 100%)}
-.bottom-nav:after{height:9px;background:linear-gradient(90deg,#ff72bc,#fff0f9,#ff72bc) center 0/36px 4px no-repeat;filter:drop-shadow(0 0 5px #ff3caa) drop-shadow(0 0 10px #ff1493);z-index:2}
-.nav-item{position:relative;z-index:1;border:0;background:none;color:#c483a5;display:grid;place-items:center;align-content:center;gap:3px;font-size:.75rem;min-width:0;padding:4px 0;transition:color 200ms ease,text-shadow 240ms ease;cursor:pointer;outline-offset:-5px;-webkit-tap-highlight-color:transparent}
-.nav-icon{font-size:1.35rem;line-height:1.25;transition:color 240ms ease,text-shadow 240ms ease}
-.nav-item.active{color:#ffb9de;text-shadow:0 0 11px #ff14938c}
-.nav-item.active .nav-icon{color:#fff1f9;text-shadow:0 0 7px #ff5eb6,0 0 15px #ff1493}
-.nav-item:focus-visible{outline:1px solid #ffb6d9;border-radius:12px}
-@media(prefers-reduced-motion:reduce){.bottom-nav:before,.bottom-nav:after,.nav-item,.nav-icon{transition:none}}
+.bottom-nav{--nav-index:0;position:fixed;z-index:25;bottom:calc(8px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),956px);height:70px;padding:4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:25px;border:1px solid #75204f;background:linear-gradient(155deg,#5e16422b,#22000f99 49%,#0c0008d9);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);box-shadow:inset 0 1px 1px #ff83c22e,inset 0 -1px 1px #ff149325,0 9px 24px #0008;isolation:isolate;overflow:hidden}
+.nav-glass-slide{position:absolute;z-index:0;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/4);transform:translateX(calc(var(--nav-index)*100%));transition:transform 420ms cubic-bezier(.22,.78,.26,1.03);pointer-events:none}
+.nav-glass-lens{position:absolute;inset:1px 2px;border-radius:20px;border:1px solid #ff68b4b0;background:radial-gradient(ellipse at 20% 0%,#ffb6dc64,transparent 54%),linear-gradient(150deg,#ff54ad66,#9e326154 50%,#fb449f54 100%);box-shadow:inset 0 1px 1px #ffc1e2c4,inset 0 -1px 2px #ff62ae75,inset 1px 0 1px #ff95cd55,inset 0 -12px 14px #d9278240,0 3px 9px #0008;-webkit-backdrop-filter:blur(9px) brightness(1.25) saturate(1.2);backdrop-filter:blur(9px) brightness(1.25) saturate(1.2);transform-origin:center}
+.nav-item{position:relative;z-index:1;border:0;background:none;color:#be779d;display:grid;place-items:center;align-content:center;gap:4px;font-size:.75rem;min-width:0;padding:3px 0;transition:color 220ms ease;cursor:pointer;outline-offset:-3px;border-radius:18px;-webkit-tap-highlight-color:transparent}
+.nav-icon{font-size:1.35rem;line-height:1.25}
+.nav-item.active{color:#ff73bd;font-weight:500}
+.nav-item:focus-visible{outline:1px solid #ff57b1}
+@media(prefers-reduced-motion:reduce){.nav-glass-slide,.nav-item{transition:none}}
+
+
+
+
+
+
+
+
+
+
 
 
 
