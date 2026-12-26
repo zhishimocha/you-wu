@@ -71,6 +71,7 @@ main{padding:2px 16px 26px}
 .nav-item{position:relative;z-index:1;border:0;background:none;color:#be779d;display:grid;place-items:center;align-content:center;gap:4px;font-size:.75rem;min-width:0;padding:3px 0;transition:color 220ms ease;cursor:pointer;outline-offset:-3px;border-radius:18px;-webkit-tap-highlight-color:transparent}
 .nav-icon{font-size:1.35rem;line-height:1.25}
 .nav-item.active{color:#ff73bd;font-weight:500}
+.nav-item.active .nav-icon{color:var(--pink)}
 .nav-item:focus-visible{outline:1px solid #ff57b1}
 @media(prefers-reduced-motion:reduce){.nav-glass-slide,.nav-item{transition:none}}
 
