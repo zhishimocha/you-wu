@@ -503,3 +503,6 @@ main{padding:2px 16px 26px}
 .watch-result-copy small{font-size:.7rem;color:var(--muted);overflow-wrap:anywhere}
 .watch-result-type{flex:none;color:var(--muted);font-size:.67rem;white-space:nowrap}
 .watch-no-results{padding:8px}
+
+/* V90: direct variant-detail entry on inventory cards, independent of stock expansion. */
+.inventory-detail-entry{position:absolute;z-index:2;top:4px;right:4px;border:1px solid #b94a83;background:#14000eea;color:#ffb6d9;border-radius:9px;padding:5px 7px;min-height:30px;min-width:44px;font:inherit;font-size:.67rem;font-weight:500;line-height:1.1;white-space:nowrap;box-shadow:0 2px 7px #0003;touch-action:manipulation;cursor:pointer}.inventory-detail-entry:focus-visible{outline:2px solid var(--pink);outline-offset:1px}.inventory-cards.layout-three .inventory-detail-entry,.inventory-cards .expanded .inventory-detail-entry{top:3px;right:3px;padding:4px 5px;font-size:.63rem;min-width:40px}
