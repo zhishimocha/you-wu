@@ -543,3 +543,19 @@ html[data-theme="sweet-journal"] .pending-card{border-color:#ebd0df;background:#
 html[data-theme="sweet-journal"] .pending-card-head b{color:var(--white)}
 html[data-theme="sweet-journal"] .pending-confirm-button,html[data-theme="sweet-journal"] .pending-add-button{color:var(--pink)}
 html[data-theme="sweet-journal"] .pending-add-button{border-color:#e2a0bf;background:#fffafd}
+
+/* V108: charcoal treatment limited to the black-sugar pending-receipts list. */
+html:not([data-theme="sweet-journal"]) .modal.pending-receipts-modal{border:0;border-radius:25px;background:#111013;color:#f6f3f6;box-shadow:0 21px 70px rgba(0,0,0,.65)}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .modal-head{background:#111013;border-bottom:0}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .modal-close{border:0;background:transparent;color:#b0aab0;min-width:40px;min-height:40px}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-tabs{border-bottom:0}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-tab{color:#a5a0a6}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-tab[aria-pressed="true"]{color:#ff57b1}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-filter{color:#b5afb6}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-filter[aria-pressed="true"]{background:#30202a;color:#ff86c0}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-card{background:#201f22;border:0;border-radius:16px}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-card-head strong{color:#fff}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-card-head b{color:#e6e4e7}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-card-meta,html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-edit-button,html:not([data-theme="sweet-journal"]) .pending-receipts-modal .shop-empty{color:#a39fa6}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-card .form-note{color:#b7b1ba}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-add-button{background:#201f22;border:0;color:#ff57b1}
