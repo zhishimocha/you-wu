@@ -562,3 +562,28 @@ html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-add-butt
 
 /* V109: keep one solid catalog frame in the black-sugar theme. */
 html:not([data-theme="sweet-journal"]) .catalog-card::before{content:none}
+
+/* V110: date-led compact receipt list, 8-point rhythm (black-sugar only). */
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .modal-inner{padding:16px}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .modal-head{top:-16px;align-items:center;padding:8px 0;margin-bottom:8px}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-tabs{gap:16px;margin:0 0 8px}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-account-filters{gap:0;margin:0 0 16px}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-filter{padding:8px 0;min-width:40px;min-height:44px}
+.pending-receipts-modal .pending-date-list{display:grid;gap:16px;margin:0 0 16px}
+.pending-date-group{min-width:0;display:grid;gap:8px}
+.pending-date-label{margin:0;padding:0 8px;font-size:.875rem;line-height:1.5;font-weight:600;color:#aaa6ad;font-variant-numeric:tabular-nums}
+.pending-date-card{min-width:0;background:#201f22;border:0;border-radius:16px;padding:0 16px}
+.pending-date-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;row-gap:8px;padding:8px 0;min-height:64px}
+.pending-date-row+.pending-date-row{border-top:1px solid #353338}
+.pending-row-copy{min-width:0;display:grid;gap:4px;align-self:center}
+.pending-row-copy strong{color:#f6f3f6;font-size:1rem;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+.pending-row-meta{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:4px;row-gap:0;font-size:.75rem;font-weight:400;line-height:1.5;color:#aaa6ad;font-variant-numeric:tabular-nums}
+.pending-row-meta span:not(.pending-meta-dot){white-space:nowrap}
+.pending-meta-dot{color:#77737b}
+.pending-row-actions{display:flex;align-items:center;gap:0}
+.pending-row-actions .pending-edit-button,.pending-row-actions .pending-confirm-button{min-height:44px;min-width:44px;padding:8px 4px}
+.pending-row-actions .pending-confirm-button{white-space:nowrap;font-weight:600;font-size:.875rem;color:var(--pink-2)}
+.pending-row-actions button:focus-visible{outline:2px solid var(--pink-2);outline-offset:0;border-radius:8px}
+.pending-row-warning{grid-column:1/-1;margin:0;color:#b7b1ba;font-size:.75rem;line-height:1.5}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-add-button{padding:8px 16px;min-height:48px;font-weight:600;font-size:1rem}
+@media(max-width:360px){.pending-date-card{padding:0 8px}.pending-date-row{column-gap:4px}.pending-receipts-modal .pending-row-meta{column-gap:4px}}
