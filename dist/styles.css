@@ -552,10 +552,13 @@ html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-tabs{bor
 html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-tab{color:#a5a0a6}
 html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-tab[aria-pressed="true"]{color:#ff57b1}
 html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-filter{color:#b5afb6}
-html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-filter[aria-pressed="true"]{background:#30202a;color:#ff86c0}
+html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-filter[aria-pressed="true"]{background:transparent;color:var(--pink-2);font-weight:500}
 html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-card{background:#201f22;border:0;border-radius:16px}
 html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-card-head strong{color:#fff}
 html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-card-head b{color:#e6e4e7}
 html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-card-meta,html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-edit-button,html:not([data-theme="sweet-journal"]) .pending-receipts-modal .shop-empty{color:#a39fa6}
 html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-card .form-note{color:#b7b1ba}
 html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-add-button{background:#201f22;border:0;color:#ff57b1}
+
+/* V109: keep one solid catalog frame in the black-sugar theme. */
+html:not([data-theme="sweet-journal"]) .catalog-card::before{content:none}
