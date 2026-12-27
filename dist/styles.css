@@ -519,3 +519,27 @@ main{padding:2px 16px 26px}
 
 /* V104: pending receipt account assignment and compact filters */
 .pending-account-filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center}.pending-account-filters .mini-button{flex:1 0 auto;width:auto;min-width:0;padding:7px 8px;font-size:.76rem;white-space:nowrap;min-height:36px}.pending-account-filters .mini-button span{font-variant-numeric:tabular-nums}.pending-account-tag{color:var(--pink);font-weight:800}.pending-account-field{grid-column:1/-1;margin-top:8px}.pending-account-choices{display:flex;gap:6px;flex-wrap:wrap}.pending-account-option{position:relative;flex:1 0 auto;min-width:0;cursor:pointer}.pending-account-option input{position:absolute;opacity:0;width:1px;height:1px}.pending-account-option span{display:flex;align-items:center;justify-content:center;min-height:40px;border:1px solid var(--pink);border-radius:10px;background:var(--panel);color:var(--pale);font-size:.8rem;padding:6px 9px;white-space:nowrap}.pending-account-option input:checked+span{background:var(--pink);color:#000;font-weight:800}.pending-account-option input:focus-visible+span{outline:2px solid var(--pink-2);outline-offset:2px}html[data-theme="sweet-journal"] .pending-account-option input:checked+span{color:#fff}html[data-theme="sweet-journal"] .pending-account-tag{color:#a52f64}
+
+/* V107: quieter pending receipts hierarchy, scoped to the shopping list. */
+.pending-tabs{gap:14px;margin:0 0 12px;border-bottom:1px solid color-mix(in srgb,var(--muted) 20%,transparent)}
+.pending-tab{position:relative;flex:1;min-height:44px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.9rem;padding:8px 5px 12px;cursor:pointer}
+.pending-tab[aria-pressed="true"]{color:var(--pink);font-weight:700}
+.pending-tab[aria-pressed="true"]::after{content:"";position:absolute;bottom:-1px;width:36px;height:2px;left:50%;transform:translateX(-50%);background:var(--pink);border-radius:99px}
+.pending-account-filters{gap:4px;margin:0 0 10px}
+.pending-filter{flex:1 0 auto;min-width:38px;min-height:40px;padding:7px 6px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:.8rem;white-space:nowrap;cursor:pointer}
+.pending-filter[aria-pressed="true"]{background:#3b142b;color:#ff86c0;font-weight:750}
+.pending-list{gap:10px;margin:10px 0 15px}
+.pending-card{padding:14px 14px 7px;border:1px solid #3d2534;background:#140910;border-radius:16px}
+.pending-card-head{align-items:baseline;gap:9px}.pending-card-head strong{font-size:1rem;min-width:0;flex:1;overflow-wrap:anywhere;color:var(--white)}.pending-card-head b{font-size:.9rem;font-weight:650;color:var(--white);white-space:nowrap}
+.pending-card-meta{color:var(--muted);font-size:.76rem;line-height:1.5;margin-top:5px;overflow-wrap:anywhere}.pending-card-meta .pending-account-tag{color:inherit;font-weight:650}
+.pending-card .form-note{margin:8px 0;color:var(--muted)}
+.pending-actions{gap:5px;align-items:center;justify-content:flex-end;margin-top:4px}
+.pending-edit-button,.pending-confirm-button{min-height:44px;border:0;appearance:none;background:transparent;font:inherit;cursor:pointer;padding:6px 8px;color:var(--muted)}
+.pending-edit-button{min-width:44px;font-size:1.23rem;line-height:1}.pending-confirm-button{font-size:.82rem;font-weight:700;color:var(--pink-2)}.pending-confirm-button:disabled{opacity:.4;cursor:not-allowed}
+.pending-add-button{display:block;width:100%;min-height:44px;border:1px solid #8c245a;background:transparent;color:var(--pink-2);font:inherit;font-weight:650;border-radius:13px;padding:10px 12px;cursor:pointer}
+.pending-tabs button:focus-visible,.pending-filter:focus-visible,.pending-actions button:focus-visible,.pending-add-button:focus-visible{outline:2px solid var(--pink-2);outline-offset:2px}
+html[data-theme="sweet-journal"] .pending-filter[aria-pressed="true"]{background:#f5d7e6;color:#a52f64}
+html[data-theme="sweet-journal"] .pending-card{border-color:#ebd0df;background:#fffafd}
+html[data-theme="sweet-journal"] .pending-card-head b{color:var(--white)}
+html[data-theme="sweet-journal"] .pending-confirm-button,html[data-theme="sweet-journal"] .pending-add-button{color:var(--pink)}
+html[data-theme="sweet-journal"] .pending-add-button{border-color:#e2a0bf;background:#fffafd}
