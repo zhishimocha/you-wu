@@ -181,8 +181,8 @@ html[data-theme="sweet-journal"] .badge.hot,html[data-theme="sweet-journal"] .mi
 html[data-theme="sweet-journal"] .shop-undated-active{background:#b53570!important;color:white!important}
 html[data-theme="sweet-journal"] .setting-group,html[data-theme="sweet-journal"] .insight-card,html[data-theme="sweet-journal"] .insight-hero{background:#fffafd;border-color:#e9abc7;box-shadow:0 3px 0 #f8dce8}
 html[data-theme="sweet-journal"] .setting-title{background:repeating-linear-gradient(90deg,#fce6f0 0 4px,#fff5fa 4px 8px);border-bottom:1px dashed #e9abc7;color:#a52f64}
-html[data-theme="sweet-journal"] .theme-tile.active{border-color:#6cb5ad;box-shadow:inset 0 0 0 1px #6cb5ad}
-html[data-theme="sweet-journal"] .theme-status{color:#286960;background:#e3f7f3;border-color:#6cb5ad;box-shadow:0 0 0 3px #fffafd}
+html[data-theme="sweet-journal"] .theme-tile.active{border:2px solid var(--sweet-tape);box-shadow:none}
+html[data-theme="sweet-journal"] .theme-status{color:#286960;background:#e3f7f3;border-color:var(--sweet-tape);box-shadow:0 0 0 3px #fffafd}
 html[data-theme="sweet-journal"] .modal{background:#fffafd;color:#4b3748;border:0;box-shadow:0 25px 90px #8a426947}
 html[data-theme="sweet-journal"] .modal::backdrop{background:#65394d70}
 html[data-theme="sweet-journal"] .modal-head{background:#fffafd;border-bottom:1px dashed #ebbad0}
@@ -198,6 +198,7 @@ html[data-theme="sweet-journal"] .page-head h2:after{content:"";display:inline-b
 
 /* V112 — 守护甜心. Keep the stored theme key for existing users. */
 html[data-theme="sweet-journal"]{
+  --sweet-tape:#55cdce;--sweet-sun:#ffbd00;
   --sweet-candy:#f680ae;--sweet-mint:#bef3e8;--sweet-mint-ink:#00645f;
   --sweet-paper:#fff9fc;--sweet-line:#edb5ce;
   --pink:#b53570;--pink-2:#f680ae;
@@ -225,7 +226,7 @@ html[data-theme="sweet-journal"] .page-head h2:before{color:#16a9aa}
 html[data-theme="sweet-journal"] .page-head h2:after{content:none}
 html[data-theme="sweet-journal"] .page-head>div:first-child:before{
   content:"";position:absolute;left:-4px;top:-6px;width:48px;height:13px;
-  transform:rotate(-15deg);background:radial-gradient(circle,#fff 1.1px,transparent 1.5px) 0 0/8px 8px,#55cdce;
+  transform:rotate(-15deg);background:radial-gradient(circle,#fff 1.1px,transparent 1.5px) 0 0/8px 8px,var(--sweet-tape);
   border-radius:1px;box-shadow:0 1px 2px #84737e25;pointer-events:none;
 }
 html[data-theme="sweet-journal"] .page-head[data-page="insights"]>div:first-child:before{
@@ -309,11 +310,12 @@ html[data-theme="sweet-journal"] .watch-card.watch-low{
   --watch-color:#b53570;background:#fce4ef;border:1px solid #d85c92;box-shadow:none;
 }
 html[data-theme="sweet-journal"] .watch-stat.near strong,
-html[data-theme="sweet-journal"] .watch-near .watch-quantity strong{color:#9771c7}
+html[data-theme="sweet-journal"] .watch-near .watch-quantity strong{color:var(--sweet-sun)}
 html[data-theme="sweet-journal"] .watch-card.watch-near{
-  --watch-color:#8054ad;border-color:#d4bbee;background:#fcf8ff;
+  --watch-color:#d68e00;border-color:#ffda59;background:#fffbee;
 }
-html[data-theme="sweet-journal"] .watch-near .watch-card-bottom .mini-button{border-color:#c9abe9}
+html[data-theme="sweet-journal"] .watch-near .watch-state i{background:var(--sweet-sun)}
+html[data-theme="sweet-journal"] .watch-near .watch-card-bottom .mini-button{border-color:#ffce31;background:#fff5be;color:#a66a00}
 html[data-theme="sweet-journal"] .watch-card.watch-check{--watch-color:#965e26;border-color:#dcb181}
 html[data-theme="sweet-journal"] .watch-card.watch-low+.watch-card:not(.watch-low){margin-top:6px}
 html[data-theme="sweet-journal"] .watch-list{gap:8px}
@@ -340,15 +342,9 @@ html[data-theme="sweet-journal"] .page-head[data-page="inventory"] .head-actions
 }
 html[data-theme="sweet-journal"] .settings-list .setting-group{overflow:visible}
 html[data-theme="sweet-journal"] .settings-list .setting-title{border-radius:19px 19px 0 0}
-html[data-theme="sweet-journal"] .settings-list .setting-group:last-child:after,
-html[data-theme="sweet-journal"] main:has(.page-head[data-page="profile"])>.setting-group:after{
-  content:"☆";position:absolute;top:-12px;right:0;font-size:28px;line-height:1;
-  color:#fff7fa;-webkit-text-stroke:1px #99939c;text-shadow:1px 2px 1px #745d6950;
-  transform:rotate(9deg);pointer-events:none;
-}
 html[data-theme="sweet-journal"] main:has(.page-head[data-page="profile"]) .settings-list .setting-group:first-child:after{
   content:"";position:absolute;top:-5px;right:-3px;width:36px;height:12px;
-  background:radial-gradient(circle,#fff 1px,transparent 1.5px) 0 0/7px 7px,#55cdce;
+  background:radial-gradient(circle,#fff 1px,transparent 1.5px) 0 0/7px 7px,var(--sweet-tape);
   box-shadow:0 1px 2px #84737e25;transform:rotate(23deg);pointer-events:none;
 }
 
