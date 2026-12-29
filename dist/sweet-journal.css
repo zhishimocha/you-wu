@@ -125,11 +125,9 @@ html[data-theme="sweet-journal"] .toast{background:var(--sweet-candy);border:0;p
 :where(html[data-theme="sweet-journal"]) .review-card{border:1px solid #e5b7cc}
 :where(html[data-theme="sweet-journal"]) #historyEditForm [data-history-preview]{border:1px solid #e5b7cc}
 :where(html[data-theme="sweet-journal"]) .watch-stat{border:1px solid #e5b7cc}
-:where(html[data-theme="sweet-journal"]) .watch-stat.near strong{color:#965e26}
 :where(html[data-theme="sweet-journal"]) .watch-stat.ok strong{color:#297967}
 :where(html[data-theme="sweet-journal"]) .watch-card{border:1px solid #e5b7cc}
 :where(html[data-theme="sweet-journal"]) .watch-card.watch-low{background:linear-gradient(110deg,#fff0f6,#fffafd)}
-:where(html[data-theme="sweet-journal"]) .watch-card.watch-near{border-color:#dcb181}
 :where(html[data-theme="sweet-journal"]) .watch-card.watch-check{border-color:#dcb181}
 :where(html[data-theme="sweet-journal"]) .watch-track{background:#fff0f6}
 :where(html[data-theme="sweet-journal"]) .watch-track b{background:#ffffff}
@@ -310,7 +308,12 @@ html[data-theme="sweet-journal"] .watch-card{
 html[data-theme="sweet-journal"] .watch-card.watch-low{
   --watch-color:#b53570;background:#fce4ef;border:1px solid #d85c92;box-shadow:none;
 }
-html[data-theme="sweet-journal"] .watch-card.watch-near,
+html[data-theme="sweet-journal"] .watch-stat.near strong,
+html[data-theme="sweet-journal"] .watch-near .watch-quantity strong{color:#9771c7}
+html[data-theme="sweet-journal"] .watch-card.watch-near{
+  --watch-color:#8054ad;border-color:#d4bbee;background:#fcf8ff;
+}
+html[data-theme="sweet-journal"] .watch-near .watch-card-bottom .mini-button{border-color:#c9abe9}
 html[data-theme="sweet-journal"] .watch-card.watch-check{--watch-color:#965e26;border-color:#dcb181}
 html[data-theme="sweet-journal"] .watch-card.watch-low+.watch-card:not(.watch-low){margin-top:6px}
 html[data-theme="sweet-journal"] .watch-list{gap:8px}
@@ -349,16 +352,13 @@ html[data-theme="sweet-journal"] main:has(.page-head[data-page="profile"]) .sett
   box-shadow:0 1px 2px #84737e25;transform:rotate(23deg);pointer-events:none;
 }
 html[data-theme="sweet-journal"] .app-shell:has(.page-head[data-page="inventory"]):after,
-html[data-theme="sweet-journal"] .app-shell:has(.page-head[data-page="insights"]):after,
-html[data-theme="sweet-journal"] .app-shell:has(.page-head[data-page="catalog"]):after{
+html[data-theme="sweet-journal"] .app-shell:has(.page-head[data-page="insights"]):after{
   content:"";position:fixed;z-index:24;left:max(12px,calc((100vw - 956px)/2));
   bottom:calc(73px + env(safe-area-inset-bottom));width:38px;height:12px;
   transform:rotate(17deg);pointer-events:none;
   background:radial-gradient(circle,#fff 1px,transparent 1.5px) 0 0/7px 7px,#55cdce;
 }
-html[data-theme="sweet-journal"] .app-shell:has(.page-head[data-page="catalog"]):after{
-  background:radial-gradient(circle,#fff 1px,transparent 1.5px) 0 0/7px 7px,#f298bc;
-}
+
 .theme-tile[data-theme-key="sweet-journal"] .theme-swatch{
   background:repeating-linear-gradient(90deg,#ef9dc440 0 5px,transparent 5px 13px),
              repeating-linear-gradient(0deg,#71d4d440 0 5px,transparent 5px 13px),#fffafc;
@@ -407,4 +407,23 @@ html[data-theme="sweet-journal"] .theme-tile[data-theme-key="sweet-journal"] .th
 @media(max-width:360px){
   html[data-theme="sweet-journal"] .category-toolbar{gap:6px}
   html[data-theme="sweet-journal"] .category-toolbar .chip{padding-inline:10px}
+}
+
+/* The shopping link shares the last row with the floating add button. */
+html[data-theme="sweet-journal"]:has(#app > .watch-bottom){
+  overscroll-behavior-y:none;
+}
+html[data-theme="sweet-journal"] body:has(#app > .watch-bottom),
+html[data-theme="sweet-journal"] .app-shell:has(#app > .watch-bottom){
+  min-height:100dvh;
+}
+html[data-theme="sweet-journal"] .app-shell:has(#app > .watch-bottom){
+  padding-bottom:calc(80px + env(safe-area-inset-bottom));
+}
+html[data-theme="sweet-journal"] #app:has(> .watch-bottom){padding-bottom:0}
+html[data-theme="sweet-journal"] .watch-bottom{
+  margin:0;padding:8px 80px 0;min-height:64px;align-items:center;
+}
+html[data-theme="sweet-journal"] .watch-bottom .text-button{
+  min-height:44px;overflow-wrap:anywhere;
 }
