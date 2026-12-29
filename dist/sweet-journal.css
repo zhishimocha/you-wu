@@ -321,7 +321,6 @@ html[data-theme="sweet-journal"] .watch-near .watch-quantity strong{color:var(--
 html[data-theme="sweet-journal"] .watch-card.watch-near{
   --watch-color:#996902;border-color:#e6c56a;background:#f8f1dc;
 }
-html[data-theme="sweet-journal"] .watch-near .watch-state i{background:var(--watch-gold)}
 html[data-theme="sweet-journal"] .watch-card.watch-check{--watch-color:#965e26;border-color:#dcb181}
 html[data-theme="sweet-journal"] .watch-card.watch-low+.watch-card:not(.watch-low){margin-top:6px}
 html[data-theme="sweet-journal"] .watch-list{gap:8px}
