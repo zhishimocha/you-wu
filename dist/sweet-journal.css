@@ -58,7 +58,7 @@ html[data-theme="sweet-journal"]{background:#fffafd}
 :where(html[data-theme="sweet-journal"]) .detail-cover{background:#ffffff}
 :where(html[data-theme="sweet-journal"]) .photo-strip img{background:#ffffff}
 :where(html[data-theme="sweet-journal"]) .timeline-item:before{background:#fffafd}
-:where(html[data-theme="sweet-journal"]) .toast{color:#4b3748}
+html[data-theme="sweet-journal"] .toast{background:var(--sweet-candy);border-color:var(--sweet-candy);color:#39162a}
 :where(html[data-theme="sweet-journal"]) .undo{background:#fffafd}
 :where(html[data-theme="sweet-journal"]) .danger{color:#a13e6c !important}
 :where(html[data-theme="sweet-journal"]) .danger-fill{background:#f6c1da;color:#4b3748}
@@ -190,7 +190,7 @@ html[data-theme="sweet-journal"] .setting-group,html[data-theme="sweet-journal"]
 html[data-theme="sweet-journal"] .setting-title{background:repeating-linear-gradient(90deg,#fce6f0 0 4px,#fff5fa 4px 8px);border-bottom:1px dashed #e9abc7;color:#a52f64}
 html[data-theme="sweet-journal"] .theme-tile.active{border-color:#6cb5ad;box-shadow:inset 0 0 0 1px #6cb5ad}
 html[data-theme="sweet-journal"] .theme-status{color:#286960;background:#e3f7f3;border-color:#6cb5ad;box-shadow:0 0 0 3px #fffafd}
-html[data-theme="sweet-journal"] .modal{background:#fffafd;color:#4b3748;border:1px solid #e28caf;box-shadow:0 25px 90px #8a426947,0 0 0 3px #fff,0 0 0 4px #e7a2c0}
+html[data-theme="sweet-journal"] .modal{background:#fffafd;color:#4b3748;border:1px solid #e28caf;box-shadow:0 25px 90px #8a426947}
 html[data-theme="sweet-journal"] .modal::backdrop{background:#65394d70}
 html[data-theme="sweet-journal"] .modal-head{background:#fffafd;border-bottom:1px dashed #ebbad0}
 html[data-theme="sweet-journal"] .modal-close{background:#fbe6f0;color:#984263}
