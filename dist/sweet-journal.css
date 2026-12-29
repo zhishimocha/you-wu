@@ -125,7 +125,6 @@ html[data-theme="sweet-journal"] .toast{background:var(--sweet-candy);border:0;p
 :where(html[data-theme="sweet-journal"]) .review-card{border:1px solid #e5b7cc}
 :where(html[data-theme="sweet-journal"]) #historyEditForm [data-history-preview]{border:1px solid #e5b7cc}
 :where(html[data-theme="sweet-journal"]) .watch-stat{border:1px solid #e5b7cc}
-:where(html[data-theme="sweet-journal"]) .watch-stat.ok strong{color:#297967}
 :where(html[data-theme="sweet-journal"]) .watch-card{border:1px solid #e5b7cc}
 :where(html[data-theme="sweet-journal"]) .watch-card.watch-low{background:linear-gradient(110deg,#fff0f6,#fffafd)}
 :where(html[data-theme="sweet-journal"]) .watch-card.watch-check{border-color:#dcb181}
@@ -309,6 +308,8 @@ html[data-theme="sweet-journal"] .watch-card{
 html[data-theme="sweet-journal"] .watch-card.watch-low{
   --watch-color:#b53570;background:#fce4ef;border:1px solid #d85c92;box-shadow:none;
 }
+html[data-theme="sweet-journal"] .watch-stat.low strong{color:var(--sweet-candy)}
+html[data-theme="sweet-journal"] .watch-stat.ok strong{color:var(--sweet-tape)}
 html[data-theme="sweet-journal"] .watch-stat.near strong,
 html[data-theme="sweet-journal"] .watch-near .watch-quantity strong{color:var(--sweet-sun)}
 html[data-theme="sweet-journal"] .watch-card.watch-near{
@@ -386,6 +387,22 @@ html[data-theme="sweet-journal"] .watch-card-bottom{margin-top:var(--sweet-space
 html[data-theme="sweet-journal"] .watch-card-top{gap:var(--sweet-space-2)}
 html[data-theme="sweet-journal"] .watch-card .watch-edit{min-width:34px;min-height:34px}
 html[data-theme="sweet-journal"] .watch-card-bottom .mini-button{min-height:34px}
+/* Share the left column across both action rows on replenishment cards. */
+html[data-theme="sweet-journal"] .watch-card:is(.watch-low,.watch-near){
+  display:grid;grid-template-columns:minmax(0,1fr) fit-content(36%) auto;
+  gap:var(--sweet-space-1) var(--sweet-space-2);align-items:center;
+  padding-block:var(--sweet-space-2);
+}
+html[data-theme="sweet-journal"] :is(.watch-low,.watch-near) > .watch-card-top{display:contents}
+html[data-theme="sweet-journal"] :is(.watch-low,.watch-near) .watch-identity{
+  grid-area:1 / 1 / 3 / 2;overflow-wrap:anywhere;
+}
+html[data-theme="sweet-journal"] :is(.watch-low,.watch-near) .pending-transit{margin-top:0}
+html[data-theme="sweet-journal"] :is(.watch-low,.watch-near) .watch-quantity{grid-area:1 / 2}
+html[data-theme="sweet-journal"] :is(.watch-low,.watch-near) .watch-edit{grid-area:1 / 3;justify-self:end;margin-left:0}
+html[data-theme="sweet-journal"] :is(.watch-low,.watch-near) > .watch-card-bottom{
+  grid-area:2 / 2 / 3 / 4;margin-top:0;justify-self:end;
+}
 html[data-theme="sweet-journal"] .setting-title{padding:10px 14px}
 html[data-theme="sweet-journal"] .setting-row{padding:12px 14px;min-height:44px}
 html[data-theme="sweet-journal"] .theme-grid{gap:8px;padding:16px 10px 10px}
