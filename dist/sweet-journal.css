@@ -351,13 +351,6 @@ html[data-theme="sweet-journal"] main:has(.page-head[data-page="profile"]) .sett
   background:radial-gradient(circle,#fff 1px,transparent 1.5px) 0 0/7px 7px,#55cdce;
   box-shadow:0 1px 2px #84737e25;transform:rotate(23deg);pointer-events:none;
 }
-html[data-theme="sweet-journal"] .app-shell:has(.page-head[data-page="inventory"]):after,
-html[data-theme="sweet-journal"] .app-shell:has(.page-head[data-page="insights"]):after{
-  content:"";position:fixed;z-index:24;left:max(12px,calc((100vw - 956px)/2));
-  bottom:calc(73px + env(safe-area-inset-bottom));width:38px;height:12px;
-  transform:rotate(17deg);pointer-events:none;
-  background:radial-gradient(circle,#fff 1px,transparent 1.5px) 0 0/7px 7px,#55cdce;
-}
 
 .theme-tile[data-theme-key="sweet-journal"] .theme-swatch{
   background:repeating-linear-gradient(90deg,#ef9dc440 0 5px,transparent 5px 13px),
