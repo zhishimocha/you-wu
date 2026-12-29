@@ -484,7 +484,7 @@ main{padding:2px 16px 26px}
 .watch-quantity strong{font-size:1.55rem;line-height:1.15;color:var(--watch-color,var(--pink));font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .watch-quantity strong small{font-size:.78rem;font-weight:500}
 .watch-quantity>span{font-size:.68rem;color:var(--muted)}
-.watch-card .watch-edit{display:grid;place-items:center;flex:none;margin-left:2px;padding:0;background:transparent;color:var(--watch-color,var(--pink))}
+.watch-card .watch-edit{display:grid;place-items:center;flex:none;margin-left:2px;padding:0;border:0;background:transparent;color:var(--watch-color,var(--pink))}
 .watch-card-bottom{justify-content:flex-end;min-height:0;margin-top:10px}
 .watch-card-bottom>span{margin-right:auto}
 .watch-card-bottom .mini-button{border-color:var(--watch-color);color:var(--watch-color);padding:6px 10px}
