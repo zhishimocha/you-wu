@@ -197,7 +197,7 @@ html[data-theme="sweet-journal"] .page-head h2:after{content:"";display:inline-b
 
 /* V112 — 守护甜心. Keep the stored theme key for existing users. */
 html[data-theme="sweet-journal"]{
-  --sweet-tape:#55cdce;--sweet-sun:#ffbd00;
+  --sweet-tape:#55cdce;
   --sweet-candy:#f680ae;--sweet-mint:#bef3e8;--sweet-mint-ink:#00645f;
   --sweet-paper:#fff9fc;--sweet-line:#edb5ce;
   --pink:#b53570;--pink-2:#f680ae;
@@ -298,27 +298,31 @@ html[data-theme="sweet-journal"] .nav-item.active,
 html[data-theme="sweet-journal"] .nav-item.active .nav-icon{color:var(--sweet-mint-ink);font-weight:700}
 html[data-theme="sweet-journal"] .fab{bottom:calc(80px + env(safe-area-inset-bottom))}
 html[data-theme="sweet-journal"] .misc-fab{bottom:calc(86px + env(safe-area-inset-bottom))}
-html[data-theme="sweet-journal"] .watch-summary{border:1px solid var(--sweet-line);background:#fffafd;margin:0 0 12px}
+html[data-theme="sweet-journal"] #app:has(> .watch-bottom){
+  padding-bottom:0;
+  --watch-paper:#f6eef1;--watch-rose:#c45f86;--watch-teal:#368e8a;--watch-gold:#ce9814;
+}
+html[data-theme="sweet-journal"] .watch-summary{border:1px solid var(--sweet-line);background:var(--watch-paper);margin:0 0 12px}
 html[data-theme="sweet-journal"] .watch-stat{border:0;padding:8px 4px;gap:3px}
 html[data-theme="sweet-journal"] .watch-stat+.watch-stat{border-left:1px solid var(--sweet-line)}
 html[data-theme="sweet-journal"] .watch-card{
-  border:1px solid #eed0df;background:#fffafd;border-radius:15px;box-shadow:0 2px 5px #ba759918;
-  --watch-color:#429f8e;padding:10px 12px;
+  border:1px solid #e5cdd8;background:var(--watch-paper);border-radius:15px;box-shadow:0 2px 5px #ba759918;
+  --watch-color:#367972;padding:10px 12px;
 }
 html[data-theme="sweet-journal"] .watch-card.watch-low{
-  --watch-color:#b53570;background:#fce4ef;border:1px solid #d85c92;box-shadow:none;
+  --watch-color:#a34466;background:#f6e1e8;border:1px solid #df9fb6;box-shadow:none;
 }
 html[data-theme="sweet-journal"] .watch-stat.low strong,
-html[data-theme="sweet-journal"] .watch-low .watch-quantity strong{color:var(--sweet-candy)}
+html[data-theme="sweet-journal"] .watch-low .watch-quantity strong{color:var(--watch-rose)}
 html[data-theme="sweet-journal"] .watch-stat.ok strong,
-html[data-theme="sweet-journal"] .watch-ok .watch-quantity strong{color:var(--sweet-tape)}
+html[data-theme="sweet-journal"] .watch-ok .watch-quantity strong{color:var(--watch-teal)}
 html[data-theme="sweet-journal"] .watch-stat.near strong,
-html[data-theme="sweet-journal"] .watch-near .watch-quantity strong{color:var(--sweet-sun)}
+html[data-theme="sweet-journal"] .watch-near .watch-quantity strong{color:var(--watch-gold)}
 html[data-theme="sweet-journal"] .watch-card.watch-near{
-  --watch-color:#d68e00;border-color:#ffda59;background:#fffbee;
+  --watch-color:#996902;border-color:#e6c56a;background:#f8f1dc;
 }
-html[data-theme="sweet-journal"] .watch-near .watch-state i{background:var(--sweet-sun)}
-html[data-theme="sweet-journal"] .watch-near .watch-card-bottom .mini-button{border-color:#ffce31;background:#fff5be;color:#a66a00}
+html[data-theme="sweet-journal"] .watch-near .watch-state i{background:var(--watch-gold)}
+html[data-theme="sweet-journal"] .watch-near .watch-card-bottom .mini-button{border-color:#dfbf62;background:#f6e9b9;color:#805b0b}
 html[data-theme="sweet-journal"] .watch-card.watch-check{--watch-color:#965e26;border-color:#dcb181}
 html[data-theme="sweet-journal"] .watch-card.watch-low+.watch-card:not(.watch-low){margin-top:6px}
 html[data-theme="sweet-journal"] .watch-list{gap:8px}
@@ -426,9 +430,9 @@ html[data-theme="sweet-journal"] .app-shell:has(#app > .watch-bottom){
   min-height:100dvh;
 }
 html[data-theme="sweet-journal"] .app-shell:has(#app > .watch-bottom){
+  background-color:#f6f3f4;background-blend-mode:multiply;
   padding-bottom:calc(80px + env(safe-area-inset-bottom));
 }
-html[data-theme="sweet-journal"] #app:has(> .watch-bottom){padding-bottom:0}
 html[data-theme="sweet-journal"] .watch-bottom{
   margin:0;padding:8px 80px 0;min-height:64px;align-items:center;
 }
