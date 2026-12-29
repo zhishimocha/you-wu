@@ -308,8 +308,10 @@ html[data-theme="sweet-journal"] .watch-card{
 html[data-theme="sweet-journal"] .watch-card.watch-low{
   --watch-color:#b53570;background:#fce4ef;border:1px solid #d85c92;box-shadow:none;
 }
-html[data-theme="sweet-journal"] .watch-stat.low strong{color:var(--sweet-candy)}
-html[data-theme="sweet-journal"] .watch-stat.ok strong{color:var(--sweet-tape)}
+html[data-theme="sweet-journal"] .watch-stat.low strong,
+html[data-theme="sweet-journal"] .watch-low .watch-quantity strong{color:var(--sweet-candy)}
+html[data-theme="sweet-journal"] .watch-stat.ok strong,
+html[data-theme="sweet-journal"] .watch-ok .watch-quantity strong{color:var(--sweet-tape)}
 html[data-theme="sweet-journal"] .watch-stat.near strong,
 html[data-theme="sweet-journal"] .watch-near .watch-quantity strong{color:var(--sweet-sun)}
 html[data-theme="sweet-journal"] .watch-card.watch-near{
