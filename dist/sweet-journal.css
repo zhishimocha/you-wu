@@ -322,7 +322,6 @@ html[data-theme="sweet-journal"] .watch-card.watch-near{
   --watch-color:#996902;border-color:#e6c56a;background:#f8f1dc;
 }
 html[data-theme="sweet-journal"] .watch-near .watch-state i{background:var(--watch-gold)}
-html[data-theme="sweet-journal"] .watch-near .watch-card-bottom .mini-button{border-color:#dfbf62;background:#f6e9b9;color:#805b0b}
 html[data-theme="sweet-journal"] .watch-card.watch-check{--watch-color:#965e26;border-color:#dcb181}
 html[data-theme="sweet-journal"] .watch-card.watch-low+.watch-card:not(.watch-low){margin-top:6px}
 html[data-theme="sweet-journal"] .watch-list{gap:8px}
@@ -393,22 +392,9 @@ html[data-theme="sweet-journal"] .watch-card-bottom{margin-top:var(--sweet-space
 html[data-theme="sweet-journal"] .watch-card-top{gap:var(--sweet-space-2)}
 html[data-theme="sweet-journal"] .watch-card .watch-edit{min-width:34px;min-height:34px}
 html[data-theme="sweet-journal"] .watch-card-bottom .mini-button{min-height:34px}
-/* Share the left column across both action rows on replenishment cards. */
-html[data-theme="sweet-journal"] .watch-card:is(.watch-low,.watch-near){
-  display:grid;grid-template-columns:minmax(0,1fr) fit-content(36%) auto;
-  gap:var(--sweet-space-1) var(--sweet-space-2);align-items:center;
-  padding-block:var(--sweet-space-2);
-}
-html[data-theme="sweet-journal"] :is(.watch-low,.watch-near) > .watch-card-top{display:contents}
-html[data-theme="sweet-journal"] :is(.watch-low,.watch-near) .watch-identity{
-  grid-area:1 / 1 / 3 / 2;overflow-wrap:anywhere;
-}
+html[data-theme="sweet-journal"] .watch-card:is(.watch-low,.watch-near){padding-block:var(--sweet-space-2)}
 html[data-theme="sweet-journal"] :is(.watch-low,.watch-near) .pending-transit{margin-top:0}
-html[data-theme="sweet-journal"] :is(.watch-low,.watch-near) .watch-quantity{grid-area:1 / 2}
-html[data-theme="sweet-journal"] :is(.watch-low,.watch-near) .watch-edit{grid-area:1 / 3;justify-self:end;margin-left:0}
-html[data-theme="sweet-journal"] :is(.watch-low,.watch-near) > .watch-card-bottom{
-  grid-area:2 / 2 / 3 / 4;margin-top:0;justify-self:end;
-}
+html[data-theme="sweet-journal"] .watch-shop-icon{color:var(--watch-color)}
 html[data-theme="sweet-journal"] .setting-title{padding:10px 14px}
 html[data-theme="sweet-journal"] .setting-row{padding:12px 14px;min-height:44px}
 html[data-theme="sweet-journal"] .theme-grid{gap:8px;padding:16px 10px 10px}

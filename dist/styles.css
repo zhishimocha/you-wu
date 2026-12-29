@@ -589,3 +589,11 @@ html:not([data-theme="sweet-journal"]) .pending-receipts-modal .pending-add-butt
 @media(max-width:360px){.pending-date-card{padding:0 8px}.pending-date-row{column-gap:4px}.pending-receipts-modal .pending-row-meta{column-gap:4px}}
 
 .pending-title-qty{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.watch-shop-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:44px;padding:8px;border:0;border-radius:8px;background:transparent;color:var(--watch-color,var(--pink));cursor:pointer}
+.watch-shop-icon svg{width:24px;height:24px;pointer-events:none}
+.watch-shop-icon:disabled{opacity:.55;cursor:default}
+.watch-shop-icon:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.watch-card:is(.watch-low,.watch-near) .watch-card-top{gap:6px}
+.watch-card:is(.watch-low,.watch-near) .watch-quantity{max-width:36%}
+.watch-card:is(.watch-low,.watch-near) .watch-edit{margin-left:0}
