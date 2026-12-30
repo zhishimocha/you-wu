@@ -1,5 +1,5 @@
-const CACHE='dear-things-v129';
-const ASSETS=['./','./index.html','./styles.css?v=129','./sweet-journal.css?v=129','./app.js?v=129','./photo-editor.js?v=129','./manifest.webmanifest','./icon.svg'];
+const CACHE='dear-things-v130';
+const ASSETS=['./','./index.html','./styles.css?v=130','./sweet-journal.css?v=130','./app.js?v=130','./photo-editor.js?v=130','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
