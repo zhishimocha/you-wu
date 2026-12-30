@@ -114,7 +114,7 @@ html[data-theme="sweet-journal"] .toast{background:var(--sweet-candy);border:0;p
 :where(html[data-theme="sweet-journal"]) .misc-row{border-bottom:1px solid #e5b7cc}
 :where(html[data-theme="sweet-journal"]) .misc-qty button{background:#fffafd}
 :where(html[data-theme="sweet-journal"]) .shop-day.active{color:#4b3748}
-:where(html[data-theme="sweet-journal"]) .shop-add-button:not(.shop-any-button){color:#4b3748}
+:where(html[data-theme="sweet-journal"]) .shop-add-button{color:#4b3748}
 :where(html[data-theme="sweet-journal"]) .catalog-image,:where(html[data-theme="sweet-journal"]) .product-image{background:#ffffff}
 :where(html[data-theme="sweet-journal"]) .catalog-image img,:where(html[data-theme="sweet-journal"]) .product-image img{background:#ffffff}
 :where(html[data-theme="sweet-journal"]) .shop-day.active i.marked{background:#fffafd}
@@ -192,7 +192,7 @@ html[data-theme="sweet-journal"] .empty-state{background:#fffafdba}
 html[data-theme="sweet-journal"] :focus-visible{outline-color:#397d76}
 html[data-theme="sweet-journal"] .shop-day.active{background:#c7efea;color:#235e59;border-color:#65b1a8}
 html[data-theme="sweet-journal"] .shop-day.active i.marked{background:#235e59}
-html[data-theme="sweet-journal"] .shop-add-button:not(.shop-any-button),html[data-theme="sweet-journal"] .brand-inline .brand-candidate{color:white}
+html[data-theme="sweet-journal"] .shop-add-button,html[data-theme="sweet-journal"] .brand-inline .brand-candidate{color:white}
 html[data-theme="sweet-journal"] .page-head h2:after{content:"";display:inline-block;vertical-align:middle;width:22px;height:16px;margin-left:8px;background:radial-gradient(circle at 50% 50%,#d4598b 0 2.5px,transparent 3px),radial-gradient(ellipse at 25% 38%,#e88cb3 0 31%,transparent 33%),radial-gradient(ellipse at 75% 38%,#e88cb3 0 31%,transparent 33%);clip-path:polygon(0 0,50% 27%,100% 0,92% 73%,65% 57%,77% 100%,50% 80%,23% 100%,35% 57%,8% 73%);pointer-events:none}
 
 /* V112 — 守护甜心. Keep the stored theme key for existing users. */
